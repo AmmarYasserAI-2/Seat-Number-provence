@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بحث الطالب - Provence Language School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Color Palette */
+        :root {
+            --academic-slate: #656667;
+            --prestige-gold: #F2C063;
+            --clean-white: #FFFFFF;
+            --soft-silver: #F4F4F4;
+            --dark-charcoal: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--clean-white);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            color: var(--dark-charcoal);
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .header-content {
+            background: var(--clean-white);
+            padding: 35px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(101, 102, 103, 0.1);
+            max-width: 600px;
+            margin: 0 auto;
+            border-top: 4px solid var(--prestige-gold);
+        }
+
+        .header img {
+            max-width: 140px;
+            height: auto;
+            margin-bottom: 0;
+        }
+
+        .header h1 {
+            margin: 12px 0 5px 0;
+            font-size: 32px;
+            color: var(--academic-slate);
+            font-family: 'Roboto Slab', serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .header h2 {
+            margin: 5px 0;
+            font-size: 16px;
+            color: var(--dark-charcoal);
+            font-weight: 400;
+        }
+
+        .header p {
+            color: var(--academic-slate);
+            font-size: 13px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* Main Card */
+        .card {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            background: var(--clean-white);
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(101, 102, 103, 0.1);
+            position: relative;
+            animation: slideUp 0.6s ease-out;
+            border: 1px solid var(--soft-silver);
+        }
+
+        /* Search Section */
+        .search-section {
+            margin-bottom: 25px;
+        }
+
+        .search-section label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--academic-slate);
+            font-size: 16px;
+            font-family: 'Roboto Slab', serif;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 14px 16px;
+            border: 2px solid var(--soft-silver);
+            border-radius: 4px;
+            font-size: 16px;
+            font-family: 'Open Sans', sans-serif;
+            transition: all 0.3s ease;
+            background: var(--soft-silver);
+            color: var(--dark-charcoal);
+        }
+
+        .search-box input::placeholder {
+            color: var(--academic-slate);
+            opacity: 0.7;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--prestige-gold);
+            background: var(--clean-white);
+            box-shadow: 0 0 0 3px rgba(242, 192, 99, 0.15);
+        }
+
+        .search-icon {
+            font-size: 20px;
+            color: var(--prestige-gold);
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1;
+            min-width: 140px;
+            padding: 14px 20px;
+            background: var(--prestige-gold);
+            border: none;
+            color: var(--dark-charcoal);
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Open Sans', sans-serif;
+            box-shadow: 0 4px 12px rgba(242, 192, 99, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            background: #e0ae4f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(242, 192, 99, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button.secondary {
+            background: var(--soft-silver);
+            color: var(--academic-slate);
+            box-shadow: 0 4px 12px rgba(101, 102, 103, 0.1);
+        }
+
+        button.secondary:hover {
+            background: #e8e8e8;
+        }
+
+        /* Loader */
+        .loader {
+            display: none;
+            margin: 30px auto;
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--soft-silver);
+            border-top: 5px solid var(--prestige-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Messages */
+        .message {
+            display: none;
+            padding: 14px 16px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-weight: 500;
+            animation: slideIn 0.3s ease-out;
+            border-left: 4px solid;
+        }
+
+        .message.error {
+            background: #ffebee;
+            color: #c62828;
+            border-left-color: #c62828;
+        }
+
+        .message.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-left-color: #2e7d32;
+        }
+
+        /* Student Profile Card */
+        .student-profile {
+            background: var(--academic-slate);
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 30px;
+            display: none;
+            color: var(--clean-white);
+            animation: slideIn 0.4s ease-out;
+            box-shadow: 0 4px 12px rgba(101, 102, 103, 0.2);
+        }
+
+        .student-profile h3 {
+            margin: 0 0 22px 0;
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'Roboto Slab', serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--prestige-gold);
+            padding-bottom: 15px;
+        }
+
+        .profile-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 15px;
+        }
+
+        .profile-row:last-child {
+            border-bottom: none;
+        }
+
+        .profile-row strong {
+            font-weight: 600;
+            opacity: 0.85;
+        }
+
+        .profile-row span {
+            font-weight: 600;
+            text-align: left;
+            font-size: 16px;
+            color: var(--prestige-gold);
+        }
+
+        /* QR Code Section */
+        .qr-section {
+            display: none;
+        }
+
+        .qr-section img {
+            max-width: 180px;
+            border-radius: 4px;
+        }
+
+        /* Table */
+        .table-container {
+            display: none !important;
+        }
+
+        /* Floating Screenshot Button */
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--prestige-gold);
+            padding: 14px 24px;
+            border-radius: 4px;
+            color: var(--dark-charcoal);
+            font-size: 13px;
+            font-weight: 600;
+            display: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(242, 192, 99, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+            font-family: 'Open Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 1000;
+        }
+
+        .floating-btn:hover {
+            background: #e0ae4f;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(242, 192, 99, 0.4);
+        }
+
+        .floating-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .header h2 {
+                font-size: 14px;
+            }
+
+            .card {
+                padding: 25px 20px;
+                margin-bottom: 30px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .profile-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .profile-row span {
+                text-align: right;
+                width: 100%;
+            }
+
+            .floating-btn {
+                bottom: 20px;
+                left: 20px;
+                padding: 12px 18px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .header img {
+                max-width: 100px;
+            }
+
+            .card {
+                padding: 20px 16px;
+            }
+
+            .search-section label {
+                font-size: 14px;
+            }
+
+            .search-box input {
+                padding: 12px 14px;
+                font-size: 14px;
+            }
+
+            button {
+                padding: 12px 16px;
+                font-size: 13px;
+            }
+
+            .student-profile {
+                padding: 20px;
+            }
+
+            .student-profile h3 {
+                font-size: 16px;
+            }
+
+            .profile-row {
+                font-size: 13px;
+            }
+
+            .profile-row span {
+                font-size: 14px;
+            }
+        }
+
+        @media print {
+            button, .floating-btn, .search-section, .message {
+                display: none;
+            }
+            body {
+                background: var(--clean-white);
+                padding: 0;
+            }
+            .card {
+                box-shadow: none;
+                padding: 20px;
+                max-width: 100%;
+            }
+            .student-profile {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <img src="logo.png" alt="Provence Language School Logo">
+            <h1>Provence Language School</h1>
+            <h2>Academic Year 2025-2026</h2>
+            <p>نظام البحث عن رقم الجلوس للطلاب</p>
+        </div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card" id="studentCard">
+        <!-- Search Section -->
+        <div class="search-section">
+            <label for="searchId">🔍 ابحث بالرقم القومي الخاص بك</label>
+            <div class="search-box">
+                <input type="text" id="searchId" placeholder="أدخل الرقم القومي باللغة الانجليزية..." maxlength="20">
+                <span class="search-icon">🔑</span>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-group">
+            <button type="button" onclick="searchById()">🔍 بحث</button>
+            <button type="button" class="secondary" onclick="clearSearch()">🔄 مسح</button>
+        </div>
+
+        <!-- Loader -->
+        <div class="loader" id="loader"></div>
+
+        <!-- Message -->
+        <div class="message" id="messageBox"></div>
+
+        <!-- Student Profile -->
+        <div class="student-profile" id="studentProfile"></div>
+
+        <!-- Table -->
+        <div class="table-container" id="tableContainer">
+            <table id="resultTable">
+                <thead id="tableHead"></thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Floating Screenshot Button -->
+    <button type="button" class="floating-btn" onclick="captureScreenshot()" id="shotBtn">📸Screenshot</button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbwE9gI8-mQzcDMhVhG4tY6qp9PV2rRiN-lkhlEsLvDxN-w6Qom-IlgjlCdsFSLA4Bn4/exec";
+
+        function showMessage(txt, type) {
+            const box = document.getElementById("messageBox");
+            box.textContent = txt;
+            box.className = `message ${type}`;
+            box.style.display = 'block';
+        }
+
+        function clearAll() {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('messageBox').style.display = 'none';
+            document.getElementById('tableContainer').style.display = 'none';
+            document.getElementById('studentProfile').style.display = 'none';
+            document.getElementById('shotBtn').style.display = 'none';
+        }
+
+        function clearSearch() {
+            document.getElementById('searchId').value = '';
+            clearAll();
+            document.getElementById('searchId').focus();
+        }
+
+        function generateQR(text) {
+            return `https://chart.googleapis.com/chart?cht=qr&chs=200x200&chl=${encodeURIComponent(text)}`;
+        }
+
+        async function searchById() {
+            clearAll();
+            const id = document.getElementById('searchId').value.trim();
+            if (!id) return showMessage("يرجى إدخال الرقم القومي", "error");
+
+            document.getElementById('loader').style.display = 'block';
+
+            try {
+                const res = await fetch(`${API_URL}?id=${id}`);
+                const data = await res.json();
+
+                document.getElementById('loader').style.display = 'none';
+
+                if (!data || data.length === 0) {
+                    return showMessage("لا يوجد طالب بهذا الرقم", "error");
+                }
+
+                showMessage("✅ تم العثور على الطالب بنجاح", "success");
+
+                const row = data[0];
+
+                // Student Profile Card
+                const profile = document.getElementById("studentProfile");
+                const seat = row['seat number'];
+                const comm = row['committ'];
+                const qrData = `Seat: ${seat} | Committee: ${comm}`;
+                const qrURL = generateQR(qrData);
+
+                profile.innerHTML = `
+                    <h3>📋 معلومات الطالب</h3>
+                    <div class="profile-row">
+                        <strong>اسم الطالب:</strong>
+                        <span>${row['Student name']}</span>
+                    </div>
+                    <div class="profile-row">
+                        <strong>رقم الجلوس:</strong>
+                        <span>${seat}</span>
+                    </div>
+                    <div class="profile-row">
+                        <strong>رقم اللجنة:</strong>
+                        <span>${comm}</span>
+                    </div>
+                    <div class="profile-row">
+                        <strong>مقر اللجنة:</strong>
+                        <span>${row['class']}</span>
+                    </div>
+                    <div class="qr-section">
+                        <img src="${qrURL}" alt="QR Code">
+                        <div class="qr-label">📱 رمز QR الخاص بك</div>
+                    </div>
+                `;
+                profile.style.display = 'block';
+
+                // Table
+                const tableContainer = document.getElementById('tableContainer');
+                const head = document.getElementById('tableHead');
+                const body = document.getElementById('tableBody');
+                head.innerHTML = `
+                    <tr>
+                        <th>رقم الطالب</th>
+                        <th>اسم الطالب</th>
+                        <th>رقم الجلوس</th>
+                        <th>رقم اللجنة</th>
+                        <th>مقر اللجنة</th>
+                    </tr>`;
+
+                body.innerHTML = `
+                    <tr>
+                        <td>${row['Id']}</td>
+                        <td>${row['Student name']}</td>
+                        <td>${row['seat number']}</td>
+                        <td>${row['committ']}</td>
+                        <td>${row['class']}</td>
+                    </tr>`;
+
+                tableContainer.style.display = 'block';
+                document.getElementById('shotBtn').style.display = 'block';
+
+            } catch (err) {
+                showMessage("❌ حدث خطأ أثناء الاتصال بالخادم", "error");
+                console.error(err);
+            }
+        }
+
+        function captureScreenshot() {
+            html2canvas(document.getElementById("studentCard"), {
+                backgroundColor: '#fff',
+                scale: 2
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Student-Info-${new Date().getTime()}.png`;
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+
+        // Allow Enter key to search
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('searchId').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchById();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
