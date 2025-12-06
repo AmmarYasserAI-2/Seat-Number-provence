@@ -1,19 +1,28 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>بحث الطالب - Provence Language School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* Color Palette */
         :root {
             --academic-slate: #656667;
             --prestige-gold: #F2C063;
             --clean-white: #FFFFFF;
             --soft-silver: #F4F4F4;
             --dark-charcoal: #333333;
+        }
+
+        [data-theme="dark"] {
+            --academic-slate: #2d2d2d;
+            --clean-white: #1a1a1a;
+            --soft-silver: #2d2d2d;
+            --dark-charcoal: #e0e0e0;
         }
 
         * {
@@ -23,20 +32,52 @@
         }
 
         body {
-            font-family: 'Open Sans', sans-serif;
+            font-family: 'Cairo', sans-serif; /* Updated to use a good Arabic font */
             background: var(--clean-white);
             min-height: 100vh;
             padding: 20px;
-            position: relative;
             overflow-x: hidden;
             color: var(--dark-charcoal);
+            transition: background 0.3s, color 0.3s;
         }
 
-        /* Header Section */
         .header {
             text-align: center;
             margin-bottom: 40px;
-            animation: slideDown 0.6s ease-out;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
 
         .header-content {
@@ -47,38 +88,59 @@
             max-width: 600px;
             margin: 0 auto;
             border-top: 4px solid var(--prestige-gold);
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--prestige-gold);
+            border: none;
+            width: 50px; /* Slightly rounded square */
+            height: 50px; /* Slightly rounded square */
+            padding: 0;
+            margin: 0;
+            border-radius: 8px; /* Add slight rounding */
+            cursor: pointer;
+            font-size: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            box-shadow: 0 6px 16px rgba(242,192,99,0.22);
+            z-index: 1300;
+        }
+
+        .theme-toggle:hover { transform: scale(1.06); box-shadow: 0 8px 22px rgba(242,192,99,0.28); }
+
+        /* keep it visually clean: no pseudo elements or long animations */
+
+        /* Screen-reader only */
+        .sr-only {
+            position: absolute !important;
+            width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
         }
 
         .header img {
             max-width: 140px;
-            height: auto;
             margin-bottom: 0;
         }
 
         .header h1 {
             margin: 12px 0 5px 0;
-            font-size: 32px;
+            font-size: clamp(24px, 5vw, 32px);
             color: var(--academic-slate);
             font-family: 'Roboto Slab', serif;
             font-weight: 700;
-            letter-spacing: 0.5px;
         }
 
         .header h2 {
-            margin: 5px 0;
-            font-size: 16px;
+            font-size: clamp(14px, 3vw, 16px);
             color: var(--dark-charcoal);
-            font-weight: 400;
         }
 
-        .header p {
-            color: var(--academic-slate);
-            font-size: 13px;
-            margin-top: 8px;
-            font-weight: 500;
-        }
-
-        /* Main Card */
         .card {
             max-width: 700px;
             margin: 0 auto 40px;
@@ -86,12 +148,16 @@
             padding: 40px 30px;
             border-radius: 8px;
             box-shadow: 0 4px 12px rgba(101, 102, 103, 0.1);
-            position: relative;
-            animation: slideUp 0.6s ease-out;
             border: 1px solid var(--soft-silver);
+            animation: fadeInUp 0.6s ease;
         }
 
-        /* Search Section */
+        @media (max-width: 600px) {
+            .card {
+                padding: 25px 20px;
+            }
+        }
+
         .search-section {
             margin-bottom: 25px;
         }
@@ -106,7 +172,6 @@
         }
 
         .search-box {
-            position: relative;
             display: flex;
             gap: 10px;
             align-items: center;
@@ -118,22 +183,25 @@
             border: 2px solid var(--soft-silver);
             border-radius: 4px;
             font-size: 16px;
-            font-family: 'Open Sans', sans-serif;
-            transition: all 0.3s ease;
             background: var(--soft-silver);
             color: var(--dark-charcoal);
-        }
-
-        .search-box input::placeholder {
-            color: var(--academic-slate);
-            opacity: 0.7;
+            transition: border 0.3s;
         }
 
         .search-box input:focus {
             outline: none;
             border-color: var(--prestige-gold);
-            background: var(--clean-white);
-            box-shadow: 0 0 0 3px rgba(242, 192, 99, 0.15);
+        }
+
+        .search-box input.error-input {
+            border-color: #c62828;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
         }
 
         .search-icon {
@@ -141,7 +209,6 @@
             color: var(--prestige-gold);
         }
 
-        /* Buttons */
         .btn-group {
             display: flex;
             gap: 10px;
@@ -159,17 +226,12 @@
             font-weight: 600;
             border-radius: 4px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            font-family: 'Open Sans', sans-serif;
-            box-shadow: 0 4px 12px rgba(242, 192, 99, 0.2);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         button:hover {
-            background: #e0ae4f;
             transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(242, 192, 99, 0.3);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
         }
 
         button:active {
@@ -179,14 +241,8 @@
         button.secondary {
             background: var(--soft-silver);
             color: var(--academic-slate);
-            box-shadow: 0 4px 12px rgba(101, 102, 103, 0.1);
         }
 
-        button.secondary:hover {
-            background: #e8e8e8;
-        }
-
-        /* Loader */
         .loader {
             display: none;
             margin: 30px auto;
@@ -199,18 +255,37 @@
         }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
-        /* Messages */
+        .skeleton {
+            display: none;
+            margin: 30px 0;
+        }
+
+        .skeleton-line {
+            height: 20px;
+            background: linear-gradient(90deg, var(--soft-silver) 25%, #e0e0e0 50%, var(--soft-silver) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
         .message {
             display: none;
             padding: 14px 16px;
             border-radius: 4px;
             margin: 20px 0;
-            font-weight: 500;
-            animation: slideIn 0.3s ease-out;
             border-left: 4px solid;
+            animation: slideIn 0.4s ease;
         }
 
         .message.error {
@@ -225,258 +300,133 @@
             border-left-color: #2e7d32;
         }
 
-        /* Student Profile Card */
         .student-profile {
             background: var(--academic-slate);
             padding: 30px;
             border-radius: 8px;
             margin-top: 30px;
-            display: none;
             color: var(--clean-white);
-            animation: slideIn 0.4s ease-out;
-            box-shadow: 0 4px 12px rgba(101, 102, 103, 0.2);
+            display: none;
+            animation: fadeInUp 0.5s ease;
         }
 
         .student-profile h3 {
-            margin: 0 0 22px 0;
             font-size: 20px;
             font-weight: 700;
-            font-family: 'Roboto Slab', serif;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
             border-bottom: 2px solid var(--prestige-gold);
             padding-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         .profile-row {
             display: flex;
             justify-content: space-between;
-            align-items: center;
             padding: 14px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-            font-size: 15px;
+            animation: slideIn 0.5s ease backwards;
         }
 
-        .profile-row:last-child {
-            border-bottom: none;
-        }
+        .profile-row:nth-child(2) { animation-delay: 0.1s; }
+        .profile-row:nth-child(3) { animation-delay: 0.2s; }
+        .profile-row:nth-child(4) { animation-delay: 0.3s; }
+        .profile-row:nth-child(5) { animation-delay: 0.4s; }
 
-        .profile-row strong {
-            font-weight: 600;
-            opacity: 0.85;
-        }
-
-        .profile-row span {
-            font-weight: 600;
-            text-align: left;
-            font-size: 16px;
+        .profile-row i {
+            margin-left: 8px;
             color: var(--prestige-gold);
         }
 
-        /* QR Code Section */
-        .qr-section {
+        .action-buttons {
             display: none;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
         }
 
-        .qr-section img {
-            max-width: 180px;
-            border-radius: 4px;
-        }
-
-        /* Table */
-        .table-container {
-            display: none !important;
-        }
-
-        /* Floating Screenshot Button */
-        .floating-btn {
-            position: fixed;
-            bottom: 30px;
-            left: 30px;
+        .action-buttons button {
+            flex: 1;
+            min-width: 120px;
             background: var(--prestige-gold);
-            padding: 14px 24px;
-            border-radius: 4px;
             color: var(--dark-charcoal);
-            font-size: 13px;
-            font-weight: 600;
+        }
+
+        .action-buttons button.whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .search-history {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--soft-silver);
+            border-radius: 8px;
             display: none;
+        }
+
+        .search-history h4 {
+            margin-bottom: 15px;
+            color: var(--academic-slate);
+            font-family: 'Roboto Slab', serif;
+        }
+
+        .history-item {
+            padding: 10px;
+            background: var(--clean-white);
+            margin-bottom: 8px;
+            border-radius: 4px;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(242, 192, 99, 0.3);
-            transition: all 0.3s ease;
-            border: none;
-            font-family: 'Open Sans', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            z-index: 1000;
+            transition: transform 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .floating-btn:hover {
-            background: #e0ae4f;
-            transform: translateY(-3px);
-            box-shadow: 0 6px 16px rgba(242, 192, 99, 0.4);
+        .history-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
-        .floating-btn:active {
-            transform: translateY(-1px);
+        .history-item small {
+            color: #999;
         }
 
-        /* Animations */
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateX(15px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
-            body {
-                padding: 12px;
-            }
-
-            .header h1 {
-                font-size: 26px;
-            }
-
-            .header h2 {
-                font-size: 14px;
-            }
-
-            .card {
-                padding: 25px 20px;
-                margin-bottom: 30px;
-            }
-
-            .search-box {
-                flex-direction: column;
-            }
-
-            .search-box input {
-                width: 100%;
-            }
-
-            .btn-group {
-                flex-direction: column;
-            }
-
-            button {
-                width: 100%;
-                min-width: unset;
-            }
-
-            .profile-row {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 8px;
-            }
-
-            .profile-row span {
-                text-align: right;
-                width: 100%;
-            }
-
-            .floating-btn {
-                bottom: 20px;
-                left: 20px;
-                padding: 12px 18px;
-                font-size: 11px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .header h1 {
-                font-size: 22px;
-            }
-
-            .header img {
-                max-width: 100px;
-            }
-
-            .card {
-                padding: 20px 16px;
-            }
-
-            .search-section label {
-                font-size: 14px;
-            }
-
-            .search-box input {
-                padding: 12px 14px;
-                font-size: 14px;
-            }
-
-            button {
-                padding: 12px 16px;
-                font-size: 13px;
-            }
-
-            .student-profile {
-                padding: 20px;
-            }
-
-            .student-profile h3 {
-                font-size: 16px;
-            }
-
-            .profile-row {
-                font-size: 13px;
-            }
-
-            .profile-row span {
-                font-size: 14px;
-            }
+        .rate-limit-warning {
+            display: none;
+            padding: 12px;
+            background: #fff3cd;
+            color: #856404;
+            border-radius: 4px;
+            margin-top: 15px;
+            border-left: 4px solid #ffc107;
         }
 
         @media print {
-            button, .floating-btn, .search-section, .message {
-                display: none;
+            body * {
+                visibility: hidden;
             }
-            body {
-                background: var(--clean-white);
-                padding: 0;
-            }
-            .card {
-                box-shadow: none;
-                padding: 20px;
-                max-width: 100%;
+            .student-profile, .student-profile * {
+                visibility: visible;
             }
             .student-profile {
-                box-shadow: none;
+                position: absolute;
+                left: 0;
+                top: 0;
+            }
+            .action-buttons {
+                display: none !important;
             }
         }
     </style>
 </head>
 
 <body>
-    <!-- Header -->
+
     <div class="header">
         <div class="header-content">
+            <button type="button" class="theme-toggle" onclick="toggleTheme()" title="تبديل الوضع الليلي" aria-label="تبديل الوضع">
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <span class="sr-only">تبديل الوضع</span>
+            </button>
             <img src="logo.png" alt="Provence Language School Logo">
             <h1>Provence Language School</h1>
             <h2>Academic Year 2025-2026</h2>
@@ -484,180 +434,364 @@
         </div>
     </div>
 
-    <!-- Main Card -->
     <div class="card" id="studentCard">
-        <!-- Search Section -->
+
         <div class="search-section">
-            <label for="searchId">🔍 ابحث بالرقم القومي الخاص بك</label>
+            <label for="searchId">
+                <i class="fas fa-search"></i> ابحث بالرقم القومي الخاص بك
+            </label>
             <div class="search-box">
-                <input type="text" id="searchId" placeholder="أدخل الرقم القومي باللغة الانجليزية..." maxlength="20">
-                <span class="search-icon">🔑</span>
+                <input type="text" id="searchId" placeholder="أدخل الرقم القومي ..." maxlength="20">
+                <span class="search-icon"><i class="fas fa-key"></i></span>
             </div>
         </div>
 
-        <!-- Action Buttons -->
         <div class="btn-group">
-            <button type="button" onclick="searchById()">🔍 بحث</button>
-            <button type="button" class="secondary" onclick="clearSearch()">🔄 مسح</button>
+            <button onclick="searchById()">
+                <i class="fas fa-search"></i> بحث
+            </button>
+            <button class="secondary" onclick="clearSearch()">
+                <i class="fas fa-redo"></i> مسح
+            </button>
         </div>
 
-        <!-- Loader -->
-        <div class="loader" id="loader"></div>
+        <div class="rate-limit-warning" id="rateLimitWarning">
+            <i class="fas fa-exclamation-triangle"></i>
+            تم تجاوز عدد المحاولات المسموحة. يرجى الانتظار قليلاً.
+        </div>
 
-        <!-- Message -->
+        <div class="skeleton" id="skeleton">
+            <div class="skeleton-line" style="width: 80%"></div>
+            <div class="skeleton-line" style="width: 90%"></div>
+            <div class="skeleton-line" style="width: 70%"></div>
+            <div class="skeleton-line" style="width: 85%"></div>
+        </div>
+
         <div class="message" id="messageBox"></div>
 
-        <!-- Student Profile -->
         <div class="student-profile" id="studentProfile"></div>
 
-        <!-- Table -->
-        <div class="table-container" id="tableContainer">
-            <table id="resultTable">
-                <thead id="tableHead"></thead>
-                <tbody id="tableBody"></tbody>
-            </table>
+        <div class="action-buttons" id="actionButtons">
+            <button onclick="captureScreenshot()">
+                <i class="fas fa-camera"></i> التقاط الشاشة
+            </button>
+            <button onclick="printPDF()">
+                <i class="fas fa-file-pdf"></i> طباعة PDF
+            </button>
+            <button class="whatsapp" onclick="shareWhatsApp()">
+                <i class="fab fa-whatsapp"></i> مشاركة
+            </button>
         </div>
-    </div>
 
-    <!-- Floating Screenshot Button -->
-    <button type="button" class="floating-btn" onclick="captureScreenshot()" id="shotBtn">📸Screenshot</button>
+        <div class="search-history" id="searchHistory">
+            <h4><i class="fas fa-history"></i> آخر عمليات البحث</h4>
+            <div id="historyList"></div>
+        </div>
+
+    </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
     <script>
         const API_URL = "https://script.google.com/macros/s/AKfycbwE9gI8-mQzcDMhVhG4tY6qp9PV2rRiN-lkhlEsLvDxN-w6Qom-IlgjlCdsFSLA4Bn4/exec";
+        
+        let currentStudentData = null;
+        let searchAttempts = 0;
+        const MAX_ATTEMPTS = 10;
+        const ATTEMPT_WINDOW = 60000; // 1 minute
+
+        // Load saved theme and last search
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTheme();
+            loadLastSearch();
+            loadSearchHistory();
+            
+            // Enter key to search
+            document.getElementById('searchId').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') searchById();
+            });
+
+            // Real-time validation
+            document.getElementById('searchId').addEventListener('input', validateInput);
+        });
+
+        function validateInput(e) {
+            const input = e.target;
+            const value = input.value;
+            
+            // Only allow numbers
+            input.value = value.replace(/[^0-9]/g, '');
+            
+            // Remove error styling
+            input.classList.remove('error-input');
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            const icon = document.querySelector('.theme-toggle i');
+            icon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            // animate the toggle button
+            const btn = document.querySelector('.theme-toggle');
+            if (btn) {
+                btn.classList.add('animate');
+                setTimeout(() => btn.classList.remove('animate'), 900);
+            }
+
+            playSound && typeof playSound === 'function' && playSound('click');
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            const icon = document.querySelector('.theme-toggle i');
+            icon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            // initial pulse when loading dark (subtle)
+            if (savedTheme === 'dark') {
+                const btn = document.querySelector('.theme-toggle');
+                if (btn) { btn.classList.add('animate'); setTimeout(() => btn.classList.remove('animate'), 700); }
+            }
+        }
+
+        function checkRateLimit() {
+            const now = Date.now();
+            const attempts = JSON.parse(localStorage.getItem('searchAttempts') || '[]');
+            
+            // Remove old attempts
+            const recentAttempts = attempts.filter(time => now - time < ATTEMPT_WINDOW);
+            
+            if (recentAttempts.length >= MAX_ATTEMPTS) {
+                document.getElementById('rateLimitWarning').style.display = 'block';
+                return false;
+            }
+            
+            recentAttempts.push(now);
+            localStorage.setItem('searchAttempts', JSON.stringify(recentAttempts));
+            document.getElementById('rateLimitWarning').style.display = 'none';
+            return true;
+        }
 
         function showMessage(txt, type) {
             const box = document.getElementById("messageBox");
-            box.textContent = txt;
+            box.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${txt}`;
             box.className = `message ${type}`;
             box.style.display = 'block';
+            
+            playSound(type === 'success' ? 'success' : 'error');
         }
 
         function clearAll() {
-            document.getElementById('loader').style.display = 'none';
+            document.getElementById('skeleton').style.display = 'none';
             document.getElementById('messageBox').style.display = 'none';
-            document.getElementById('tableContainer').style.display = 'none';
             document.getElementById('studentProfile').style.display = 'none';
-            document.getElementById('shotBtn').style.display = 'none';
+            document.getElementById('actionButtons').style.display = 'none';
         }
 
         function clearSearch() {
             document.getElementById('searchId').value = '';
+            document.getElementById('searchId').classList.remove('error-input');
             clearAll();
-            document.getElementById('searchId').focus();
-        }
-
-        function generateQR(text) {
-            return `https://chart.googleapis.com/chart?cht=qr&chs=200x200&chl=${encodeURIComponent(text)}`;
+            currentStudentData = null;
         }
 
         async function searchById() {
             clearAll();
-            const id = document.getElementById('searchId').value.trim();
-            if (!id) return showMessage("يرجى إدخال الرقم القومي", "error");
+            const input = document.getElementById('searchId');
+            const id = input.value.trim();
+            
+            if (!id) {
+                input.classList.add('error-input');
+                return showMessage("يرجى إدخال الرقم القومي", "error");
+            }
 
-            document.getElementById('loader').style.display = 'block';
+            if (!/^\d+$/.test(id)) {
+                input.classList.add('error-input');
+                return showMessage("الرقم القومي يجب أن يحتوي على أرقام فقط", "error");
+            }
+
+            if (!checkRateLimit()) {
+                return showMessage("تم تجاوز عدد المحاولات. يرجى الانتظار دقيقة", "error");
+            }
+
+            document.getElementById('skeleton').style.display = 'block';
 
             try {
                 const res = await fetch(`${API_URL}?id=${id}`);
                 const data = await res.json();
 
-                document.getElementById('loader').style.display = 'none';
+                document.getElementById('skeleton').style.display = 'none';
 
                 if (!data || data.length === 0) {
                     return showMessage("لا يوجد طالب بهذا الرقم", "error");
                 }
 
-                showMessage("✅ تم العثور على الطالب بنجاح", "success");
+                showMessage("تم العثور على الطالب بنجاح", "success");
 
                 const row = data[0];
+                currentStudentData = row;
 
-                // Student Profile Card
                 const profile = document.getElementById("studentProfile");
-                const seat = row['seat number'];
-                const comm = row['committ'];
-                const qrData = `Seat: ${seat} | Committee: ${comm}`;
-                const qrURL = generateQR(qrData);
 
                 profile.innerHTML = `
-                    <h3>📋 معلومات الطالب</h3>
+                    <h3><i class="fas fa-user-graduate"></i> معلومات الطالب</h3>
+
                     <div class="profile-row">
-                        <strong>اسم الطالب:</strong>
-                        <span>${row['Student name']}</span>
-                    </div>
-                    <div class="profile-row">
-                        <strong>رقم الجلوس:</strong>
-                        <span>${seat}</span>
-                    </div>
-                    <div class="profile-row">
-                        <strong>رقم اللجنة:</strong>
-                        <span>${comm}</span>
-                    </div>
-                    <div class="profile-row">
-                        <strong>مقر اللجنة:</strong>
-                        <span>${row['class']}</span>
-                    </div>
-                    <div class="qr-section">
-                        <img src="${qrURL}" alt="QR Code">
-                        <div class="qr-label">📱 رمز QR الخاص بك</div>
+                        <strong><i class="fas fa-id-card"></i> اسم الطالب:</strong>
+                        <span>${row['Student name'] || row['student name'] || '—'}</span>
                     </div>
 
-                    
+                    <div class="profile-row">
+                        <strong><i class="fas fa-chair"></i> رقم الجلوس:</strong>
+                        <span>${row['seat number'] || row['Seat Number'] || '—'}</span>
+                    </div>
+
+                    <div class="profile-row">
+                        <strong><i class="fas fa-users"></i> رقم اللجنة:</strong>
+                        <span>${row['committ'] || row['committee'] || '—'}</span>
+                    </div>
+
+                    <div class="profile-row">
+                        <strong><i class="fas fa-door-open"></i> مقر اللجنة:</strong>
+                        <span>${row['class'] || row['Class'] || '—'}</span>
+                    </div>
                 `;
+
                 profile.style.display = 'block';
+                document.getElementById('actionButtons').style.display = 'flex';
 
-                // Table
-                const tableContainer = document.getElementById('tableContainer');
-                const head = document.getElementById('tableHead');
-                const body = document.getElementById('tableBody');
-                head.innerHTML = `
-                    <tr>
-                        <th>رقم الطالب</th>
-                        <th>اسم الطالب</th>
-                        <th>رقم الجلوس</th>
-                        <th>رقم اللجنة</th>
-                        <th>مقر اللجنة</th>
-                    </tr>`;
-
-                body.innerHTML = `
-                    <tr>
-                        <td>${row['Id']}</td>
-                        <td>${row['Student name']}</td>
-                        <td>${row['seat number']}</td>
-                        <td>${row['committ']}</td>
-                        <td>${row['class']}</td>
-                    </tr>`;
-
-                tableContainer.style.display = 'block';
-                document.getElementById('shotBtn').style.display = 'block';
+                // Save to history
+                saveToHistory(id, row['Student name']);
+                
+                // Save last search
+                localStorage.setItem('lastSearch', id);
 
             } catch (err) {
-                showMessage("❌ حدث خطأ أثناء الاتصال بالخادم", "error");
                 console.error(err);
+                document.getElementById('skeleton').style.display = 'none';
+                showMessage("حدث خطأ أثناء الاتصال بالخادم", "error");
+            }
+        }
+
+        function saveToHistory(id, name) {
+            let history = JSON.parse(localStorage.getItem('searchHistory') || '[]');
+            
+            // Remove duplicate
+            history = history.filter(item => item.id !== id);
+            
+            // Add to beginning
+            history.unshift({
+                id: id,
+                name: name || 'غير معروف',
+                timestamp: new Date().toLocaleString('ar-EG')
+            });
+            
+            // Keep only last 5
+            history = history.slice(0, 5);
+            
+            localStorage.setItem('searchHistory', JSON.stringify(history));
+            loadSearchHistory();
+        }
+
+        function loadSearchHistory() {
+            const history = JSON.parse(localStorage.getItem('searchHistory') || '[]');
+            const historyList = document.getElementById('historyList');
+            
+            if (history.length === 0) {
+                document.getElementById('searchHistory').style.display = 'none';
+                return;
+            }
+            
+            document.getElementById('searchHistory').style.display = 'block';
+            historyList.innerHTML = history.map(item => `
+                <div class="history-item" onclick="searchFromHistory('${item.id}')">
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small>${item.timestamp}</small>
+                    </div>
+                    <i class="fas fa-search"></i>
+                </div>
+            `).join('');
+        }
+
+        function searchFromHistory(id) {
+            document.getElementById('searchId').value = id;
+            searchById();
+        }
+
+        function loadLastSearch() {
+            const lastSearch = localStorage.getItem('lastSearch');
+            if (lastSearch) {
+                document.getElementById('searchId').value = lastSearch;
             }
         }
 
         function captureScreenshot() {
-            html2canvas(document.getElementById("studentCard"), {
-                backgroundColor: '#fff',
+            playSound('click');
+            html2canvas(document.getElementById("studentProfile"), {
+                backgroundColor: '#656667',
                 scale: 2
             }).then(canvas => {
                 const link = document.createElement('a');
                 link.download = `Student-Info-${new Date().getTime()}.png`;
                 link.href = canvas.toDataURL();
                 link.click();
+                showMessage("تم حفظ الصورة بنجاح", "success");
             });
         }
 
-        // Allow Enter key to search
-        document.addEventListener('DOMContentLoaded', function() {
-            document.getElementById('searchId').addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    searchById();
-                }
-            });
-        });
+        function printPDF() {
+            playSound('click');
+            window.print();
+        }
+
+        function shareWhatsApp() {
+            if (!currentStudentData) return;
+            
+            const text = `📋 معلومات الطالب - Provence Language School
+
+👤 الاسم: ${currentStudentData['Student name'] || '—'}
+🪑 رقم الجلوس: ${currentStudentData['seat number'] || '—'}
+👥 رقم اللجنة: ${currentStudentData['committ'] || '—'}
+🚪 مقر اللجنة: ${currentStudentData['class'] || '—'}`;
+
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+            playSound('click');
+        }
+
+        function playSound(type) {
+            const audio = new Audio();
+            const frequencies = {
+                success: [523.25, 659.25, 783.99],
+                error: [392.00, 349.23],
+                click: [800]
+            };
+            
+            // Simple beep using Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = frequencies[type][0];
+                gainNode.gain.value = 0.1;
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.1);
+            } catch (e) {
+                // Audio not supported
+            }
+        }
     </script>
+
 </body>
+
 </html>
