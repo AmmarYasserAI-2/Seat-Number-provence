@@ -752,12 +752,12 @@
         function shareWhatsApp() {
             if (!currentStudentData) return;
             
-            const text = `📋 معلومات الطالب - Provence Language School
+            const text = ` معلومات الطالب - Provence Language School
 
-👤 الاسم: ${currentStudentData['Student name'] || '—'}
-🪑 رقم الجلوس: ${currentStudentData['seat number'] || '—'}
-👥 رقم اللجنة: ${currentStudentData['committ'] || '—'}
-🚪 مقر اللجنة: ${currentStudentData['class'] || '—'}`;
+ الاسم: ${currentStudentData['Student name'] || '—'}
+ رقم الجلوس: ${currentStudentData['seat number'] || '—'}
+ رقم اللجنة: ${currentStudentData['committ'] || '—'}
+ مقر اللجنة: ${currentStudentData['class'] || '—'}`;
 
             const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
             window.open(url, '_blank');
